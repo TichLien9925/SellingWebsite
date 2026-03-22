@@ -1,64 +1,187 @@
 ﻿@page
 @model RegisterModel
 @{
-    ViewData["Title"] = "Register";
+    ViewData["Title"] = "Khởi Tạo Hệ Thống";
 }
 
-<h1>@ViewData["Title"]</h1>
+<style>
+    body {
+        background-color: #121212;
+    }
 
-<div class="row">
-    <div class="col-md-4">
-        <form id="registerForm" asp-route-returnUrl="@Model.ReturnUrl" method="post">
-            <h2>Create a new account.</h2>
-            <hr />
-            <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
-            <div class="form-floating mb-3">
-                <input asp-for="Input.Email" class="form-control" autocomplete="username" aria-required="true" placeholder="name@example.com" />
-                <label asp-for="Input.Email">Email</label>
-                <span asp-validation-for="Input.Email" class="text-danger"></span>
-            </div>
-            <div class="form-floating mb-3">
-                <input asp-for="Input.Password" class="form-control" autocomplete="new-password" aria-required="true" placeholder="password" />
-                <label asp-for="Input.Password">Password</label>
-                <span asp-validation-for="Input.Password" class="text-danger"></span>
-            </div>
-            <div class="form-floating mb-3">
-                <input asp-for="Input.ConfirmPassword" class="form-control" autocomplete="new-password" aria-required="true" placeholder="password" />
-                <label asp-for="Input.ConfirmPassword">Confirm Password</label>
-                <span asp-validation-for="Input.ConfirmPassword" class="text-danger"></span>
-            </div>
-            <button id="registerSubmit" type="submit" class="w-100 btn btn-lg btn-primary">Register</button>
-        </form>
-    </div>
-    <div class="col-md-6 col-md-offset-2">
-        <section>
-            <h3>Use another service to register.</h3>
-            <hr />
-            @{
-                if ((Model.ExternalLogins?.Count ?? 0) == 0)
-                {
-                    <div>
-                        <p>
-                            There are no external authentication services configured. See this <a href="https://go.microsoft.com/fwlink/?LinkID=532715">article
-                            about setting up this ASP.NET application to support logging in via external services</a>.
-                        </p>
-                    </div>
-                }
-                else
-                {
-                    <form id="external-account" asp-page="./ExternalLogin" asp-route-returnUrl="@Model.ReturnUrl" method="post" class="form-horizontal">
-                        <div>
-                            <p>
-                                @foreach (var provider in Model.ExternalLogins!)
-                                {
-                                    <button type="submit" class="btn btn-primary" name="provider" value="@provider.Name" title="Log in using your @provider.DisplayName account">@provider.DisplayName</button>
-                                }
-                            </p>
+    .rider-card {
+        background-color: #1a1a1a;
+        border: 2px solid #ff003c;
+        box-shadow: 0 0 20px rgba(255, 0, 60, 0.4), inset 0 0 10px rgba(255, 0, 60, 0.1);
+        position: relative;
+    }
+
+    .rider-header {
+        background: linear-gradient(90deg, #ff003c 0%, #8b0000 100%);
+        color: white;
+        text-transform: uppercase;
+        font-weight: 900;
+        font-style: italic;
+        letter-spacing: 3px;
+        clip-path: polygon(0 0, 100% 0, 95% 100%, 0% 100%);
+        border-bottom: 3px solid #fff;
+    }
+
+    .rider-input {
+        background-color: #000 !important;
+        border: 1px solid #444 !important;
+        color: #00ffcc !important;
+        border-radius: 0;
+    }
+
+        .rider-input:focus {
+            border-color: #ff003c !important;
+            box-shadow: 0 0 10px rgba(255, 0, 60, 0.8) !important;
+            color: #fff !important;
+        }
+
+    .rider-label {
+        color: #ff003c;
+        text-transform: uppercase;
+        font-weight: bold;
+        letter-spacing: 1px;
+        font-size: 0.85rem;
+    }
+
+    .btn-henshin {
+        background: #ff003c;
+        color: #fff;
+        font-weight: 900;
+        text-transform: uppercase;
+        letter-spacing: 4px;
+        border: none;
+        border-radius: 0;
+        transition: all 0.3s ease;
+        clip-path: polygon(5% 0, 100% 0, 95% 100%, 0% 100%);
+    }
+
+        .btn-henshin:hover {
+            background: #ff3366;
+            color: #fff;
+            box-shadow: 0 0 25px #ff003c;
+            transform: scale(1.05);
+        }
+
+    .rider-divider {
+        border-color: #ff003c;
+        opacity: 0.5;
+    }
+
+    .text-tech {
+        color: #888;
+    }
+</style>
+
+<div class="container mt-5 mb-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="card rider-card rounded-0">
+                <div class="card-header rider-header text-center py-4">
+                    <h2 class="m-0">PROJECT: REGISTER</h2>
+                </div>
+
+                <div class="card-body p-4 p-md-5">
+                    <div class="row">
+
+                        <div class="col-md-6 pe-md-4">
+                            <h5 class="text-white mb-4 border-bottom border-danger pb-2" style="font-style: italic;">> KÍCH HOẠT ID CÁ NHÂN</h5>
+
+                            <form id="registerForm" asp-route-returnUrl="@Model.ReturnUrl" method="post">
+                                <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+
+                                <div class="mb-3">
+                                    <label asp-for="Input.FullName" class="form-label rider-label">Mã Định Danh (Họ Tên)</label>
+                                    <input asp-for="Input.FullName" class="form-control rider-input py-2" autocomplete="name" aria-required="true" />
+                                    <span asp-validation-for="Input.FullName" class="text-danger"></span>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label asp-for="Input.Email" class="form-label rider-label">Tần Số Liên Lạc (Email)</label>
+                                    <input asp-for="Input.Email" class="form-control rider-input py-2" autocomplete="username" aria-required="true" />
+                                    <span asp-validation-for="Input.Email" class="text-danger"></span>
+                                </div>
+
+                                <div class="row mb-3">
+                                    <div class="col-md-6">
+                                        <div class="mb-3 mb-md-0">
+                                            <label asp-for="Input.Password" class="form-label rider-label">Mã Khóa (Mật Khẩu)</label>
+                                            <input asp-for="Input.Password" class="form-control rider-input py-2" autocomplete="new-password" aria-required="true" />
+                                            <span asp-validation-for="Input.Password" class="text-danger"></span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="mb-3 mb-md-0">
+                                            <label asp-for="Input.ConfirmPassword" class="form-label rider-label">Xác Nhận Khóa</label>
+                                            <input asp-for="Input.ConfirmPassword" class="form-control rider-input py-2" autocomplete="new-password" aria-required="true" />
+                                            <span asp-validation-for="Input.ConfirmPassword" class="text-danger"></span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="mb-4">
+                                    <label asp-for="Input.Role" class="form-label rider-label">Cấp Độ Truy Cập (Role)</label>
+                                    <select asp-for="Input.Role" class="form-select rider-input py-2">
+                                        <option value="" disabled selected>-- Khởi tạo chức vụ --</option>
+                                        <option value="Admin">Admin (Chỉ Huy)</option>
+                                        <option value="Customer">Customer (Chiến Binh)</option>
+                                    </select>
+                                </div>
+
+                                <div class="mt-4 mb-0">
+                                    <div class="d-grid">
+                                        <button id="registerSubmit" type="submit" class="btn btn-henshin py-3 fs-5">
+                                            HENSHIN! (Đăng Ký)
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
                         </div>
-                    </form>
-                }
-            }
-        </section>
+
+                        <div class="col-md-6 ps-md-4 mt-5 mt-md-0 d-flex flex-column" style="border-left: 1px dashed #ff003c;">
+                            <h5 class="text-white mb-4 border-bottom border-danger pb-2" style="font-style: italic;">> KẾT NỐI VỆ TINH NGOÀI</h5>
+
+                            <div class="flex-grow-1 d-flex flex-column justify-content-center">
+                                @{
+                                    if ((Model.ExternalLogins?.Count ?? 0) == 0)
+                                    {
+                                        <div class="p-3 text-center" style="border: 1px solid #444; background: #111;">
+                                            <p class="mb-0 text-tech small">
+                                                [CẢNH BÁO] Hệ thống vệ tinh ngoài chưa được thiết lập. Vui lòng truy cập <a href="https://go.microsoft.com/fwlink/?LinkID=532715" class="text-info">tài liệu kết nối</a> để thiết lập API.
+                                            </p>
+                                        </div>
+                                    }
+                                    else
+                                    {
+                                        <form id="external-account" asp-page="./ExternalLogin" asp-route-returnUrl="@Model.ReturnUrl" method="post" class="form-horizontal">
+                                            <div class="d-grid gap-3">
+                                                @foreach (var provider in Model.ExternalLogins!)
+                                                {
+                                                    <button type="submit" class="btn btn-outline-danger py-2 fw-bold" style="border-width: 2px; text-transform: uppercase;" name="provider" value="@provider.Name" title="Đăng nhập bằng tài khoản @provider.DisplayName">
+                                                        [ Đồng bộ qua @provider.DisplayName ]
+                                                    </button>
+                                                }
+                                            </div>
+                                        </form>
+                                    }
+                                }
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="card-footer text-center py-3" style="background-color: #0a0a0a; border-top: 1px solid #333;">
+                    <div class="small">
+                        <a asp-page="./Login" asp-route-returnUrl="@Model.ReturnUrl" class="text-decoration-none" style="color: #00ffcc;">[ TIẾN HÀNH ĐĂNG NHẬP NẾU ĐÃ CÓ ID ]</a>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
 </div>
 

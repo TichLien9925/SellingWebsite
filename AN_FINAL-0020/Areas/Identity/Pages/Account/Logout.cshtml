@@ -1,21 +1,104 @@
 ﻿@page
 @model LogoutModel
 @{
-    ViewData["Title"] = "Log out";
+    ViewData["Title"] = "DE-HENSHIN";
 }
 
-<header>
-    <h1>@ViewData["Title"]</h1>
-    @{
-        if (User.Identity?.IsAuthenticated ?? false)
-        {
-            <form class="form-inline" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Page("/", new { area = "" })" method="post">
-                <button type="submit" class="nav-link btn btn-link text-dark">Click here to Logout</button>
-            </form>
+<style>
+    /* Nền nước sâu thẳm */
+    body {
+        background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+        height: 100vh;
+        overflow: hidden; /* Xóa cuộn trang để ngập chìm trong nước */
+    }
+
+    /* Khối giọt nước đang lơ lửng */
+    .liquid-card {
+        background: rgba(0, 150, 255, 0.1);
+        backdrop-filter: blur(8px);
+        border: 2px solid rgba(0, 200, 255, 0.4);
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5), inset 0 0 20px rgba(0, 200, 255, 0.2);
+        border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+        animation: morphing 8s ease-in-out infinite;
+        padding: 60px;
+        text-align: center;
+        max-width: 500px;
+        margin: auto;
+        margin-top: 10vh;
+        color: #fff;
+    }
+
+    /* Hiệu ứng biến dạng giọt nước */
+    @@keyframes morphing {
+        0% {
+            border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
         }
-        else
-        {
-            <p>You have successfully logged out of the application.</p>
+
+        34% {
+            border-radius: 70% 30% 50% 50% / 30% 30% 70% 70%;
+        }
+
+        67% {
+            border-radius: 100% 60% 60% 100% / 100% 100% 60% 60%;
+        }
+
+        100% {
+            border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
         }
     }
-</header>
+
+    .liquid-title {
+        font-weight: 900;
+        font-size: 2.5rem;
+        color: #00d2ff;
+        text-shadow: 0 0 15px #00d2ff, 0 0 30px #3a7bd5;
+        letter-spacing: 2px;
+        margin-bottom: 20px;
+    }
+
+    .liquid-text {
+        color: #b3e5fc;
+        font-size: 1.1rem;
+        margin-bottom: 30px;
+    }
+
+    /* Nút dạng sóng nước */
+    .btn-liquid {
+        background: linear-gradient(90deg, #3a7bd5, #00d2ff);
+        color: #fff;
+        border: none;
+        border-radius: 30px;
+        padding: 12px 30px;
+        font-weight: bold;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        transition: 0.4s;
+        box-shadow: 0 4px 15px rgba(0, 210, 255, 0.5);
+    }
+
+        .btn-liquid:hover {
+            box-shadow: 0 0 25px rgba(0, 210, 255, 0.8);
+            transform: translateY(-3px);
+            color: #fff;
+        }
+</style>
+
+<div class="container">
+    <div class="liquid-card">
+        <h1 class="liquid-title">DE-HENSHIN</h1>
+        <p class="liquid-text">Thực thể đã được giải phóng.<br>Hệ thống chuyển về trạng thái ngủ đông dưới đáy biển sâu...</p>
+
+        @{
+            if (User.Identity?.IsAuthenticated ?? false)
+            {
+                <form class="form-inline" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Page("/", new { area = "" })" method="post">
+                    <button type="submit" class="btn btn-liquid">Xác Nhận Ngắt Kết Nối</button>
+                </form>
+            }
+            else
+            {
+                <a class="btn btn-liquid" href="~/">Trồi Lên Mặt Nước (Về Trang Chủ)</a>
+            }
+        }
+    </div>
+</div>

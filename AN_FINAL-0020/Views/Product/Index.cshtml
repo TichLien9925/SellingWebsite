@@ -1,29 +1,53 @@
 ﻿@model IEnumerable<AN_FINAL_0020.Models.Product>
-<h2>Products</h2>
-<table class="table">
-    <thead>
-        <tr>
-            <th>Name</th>
-            <th>Price</th>
-            <th>Description</th>
-            <th>Category</th>
-            <th>Actions</th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach (var product in Model)
-        {
+
+@{
+    ViewData["Title"] = "Products";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4">Products</h2>
+
+    <table class="table align-middle table-hover">
+        <thead>
             <tr>
-                <td>@product.Name</td>
-                <td>@product.Price</td>
-                <td>@product.Description</td>
-                <td>@product.Category?.Name</td>
-                <td>
-                    <a asp-action="Display" asp-route-id="@product.Id">View</a> |
-                    <a asp-action="Update" asp-route-id="@product.Id">Edit</a> |
-                    <a asp-action="Delete" asp-route-id="@product.Id">Delete</a>
-                </td>
+                <th>Tên</th>
+                <th>Giá</th>
+                <th>Mô tả</th>
+                <th>Ảnh sản phẩm</th>
+                <th>Loại</th>
+                <th>Chức năng</th>
             </tr>
-        }
-    </tbody>
-</table>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td style="width: 20%;">@item.Name</td>
+
+                    <td>@item.Price.ToString("#,##0.00") đ</td>
+
+                    <td style="width: 25%;">@item.Description</td>
+
+                    <td>
+                        @if (!string.IsNullOrEmpty(item.ImageUrl))
+                        {
+                            <img src="@item.ImageUrl" alt="@item.Name" style="max-height: 100px; width: auto; box-shadow: 0 4px 8px rgba(0,0,0,0.1);" />
+                        }
+                        else
+                        {
+                            <span class="text-muted">Không có ảnh</span>
+                        }
+                    </td>
+
+                    <td>@item.Category?.Name</td>
+
+                    <td>
+                        <a asp-action="Display" asp-route-id="@item.Id" class="btn btn-primary btn-sm">View</a>
+                        <a asp-action="Update" asp-route-id="@item.Id" class="btn btn-info btn-sm text-white">Edit</a>
+                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger btn-sm">Delete</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

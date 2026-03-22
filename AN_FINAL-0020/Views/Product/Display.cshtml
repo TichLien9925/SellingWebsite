@@ -1,12 +1,53 @@
 ﻿@model AN_FINAL_0020.Models.Product
-<h2>@Model.Name</h2>
-<div>
-<h3>Price: @Model.Price</h3>
-<p>@Model.Description</p>
-@if (!string.IsNullOrEmpty(Model.ImageUrl))
-{
-<img src="@Model.ImageUrl" alt="Product Image" style="max-width:
-200px;"/>
+
+@{
+    ViewData["Title"] = "Chi Tiết Sản Phẩm";
 }
+
+<div class="container mt-4 mb-5">
+    <h1 class="fw-bold">Chi Tiết Sản Phẩm</h1>
+    <h3 class="text-muted mb-4">@Model.Name</h3>
+
+    <hr />
+
+    <div class="row mt-4">
+
+        <div class="col-md-5 text-center mb-4">
+            @if (!string.IsNullOrEmpty(Model.ImageUrl))
+            {
+                <img src="@Model.ImageUrl" alt="@Model.Name" class="img-fluid rounded" style="max-height: 400px; object-fit: contain; box-shadow: 0 4px 12px rgba(0,0,0,0.15);" />
+            }
+            else
+            {
+                <div class="p-5 bg-light border rounded">
+                    <span class="text-muted fs-5">Không có ảnh sản phẩm</span>
+                </div>
+            }
+        </div>
+
+        <div class="col-md-7">
+            <table class="table table-borderless fs-5">
+                <tbody>
+                    <tr>
+                        <td class="fw-bold" style="width: 30%;">Giá:</td>
+                        <td class="text-danger fw-bold">@Model.Price.ToString("#,##0.00") đ</td>
+                    </tr>
+                    <tr>
+                        <td class="fw-bold">Mô tả:</td>
+                        <td>@Model.Description</td>
+                    </tr>
+                    <tr>
+                        <td class="fw-bold">Loại:</td>
+                        <td>@Model.Category?.Name</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <div class="mt-4">
+        <a asp-action="Update" asp-route-id="@Model.Id" class="btn btn-primary px-4 py-2 me-2">Chỉnh Sửa</a>
+        <a asp-action="Index" class="btn btn-secondary px-4 py-2">Quay lại Danh sách</a>
+    </div>
 </div>
-<a asp-action="Index">Back to List</a>
