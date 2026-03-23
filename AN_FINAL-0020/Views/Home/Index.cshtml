@@ -1,8 +1,208 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+﻿@model IEnumerable<AN_FINAL_0020.Models.Product>
+
+@{
+    ViewData["Title"] = "TRẠM CUNG CẤP VŨ KHÍ TẬP TRUNG";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<style>
+    /* Nền Dark mode và hiệu ứng lưới điện chìm */
+    body {
+        background: radial-gradient(circle at center, #111111, #000000);
+        color: #e0f7fa;
+        position: relative;
+    }
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: linear-gradient(0deg, transparent 24%, rgba(0, 255, 255, .05) 25%, rgba(0, 255, 255, .05) 26%, transparent 27%, transparent 74%, rgba(0, 255, 255, .05) 75%, rgba(0, 255, 255, .05) 76%, transparent 77%, transparent), linear-gradient(90deg, transparent 24%, rgba(0, 255, 255, .05) 25%, rgba(0, 255, 255, .05) 26%, transparent 27%, transparent 74%, rgba(0, 255, 255, .05) 75%, rgba(0, 255, 255, .05) 76%, transparent 77%, transparent);
+            background-size: 50px 50px;
+            z-index: -1;
+        }
+
+    /* Tiêu đề góc cạnh Cyberpunk */
+    .gaming-page-title {
+        color: #00ffff;
+        font-weight: 900;
+        font-style: italic;
+        letter-spacing: 3px;
+        border-bottom: 2px solid #00ffff;
+        padding-bottom: 15px;
+        margin-bottom: 50px;
+        text-transform: uppercase;
+        text-shadow: 0 0 15px rgba(0,255,255,0.7);
+        clip-path: polygon(0 0, 100% 0, 100% 100%, 15px 100%, 0 calc(100% - 15px));
+        background: rgba(0,255,255,0.05);
+        padding-left: 20px;
+    }
+
+    /* Card sản phẩm kiểu Hộp chứa vũ khí (Weapon Crate) */
+    .weapon-crate {
+        background: rgba(20, 20, 20, 0.8);
+        border: 1px solid #333;
+        border-radius: 0; /* Bo góc bằng 0 cho cứng cáp */
+        transition: 0.4s;
+        position: relative;
+        overflow: hidden;
+    }
+
+        .weapon-crate:hover {
+            border-color: #00ffff;
+            box-shadow: 0 0 20px rgba(0,255,255,0.3);
+            transform: translateY(-5px);
+        }
+        /* Hiệu ứng quét đèn Neon khi hover */
+        .weapon-crate::after {
+            content: "";
+            position: absolute;
+            top: -100%;
+            left: -100%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(0,255,255,0.1), transparent);
+            transition: 0.4s;
+        }
+
+        .weapon-crate:hover::after {
+            top: 100%;
+            left: 100%;
+        }
+
+    /* Ảnh sản phẩm */
+    .crate-img-wrapper {
+        background: #000;
+        padding: 10px;
+        border-bottom: 1px solid #333;
+    }
+
+    .crate-img {
+        height: 200px;
+        object-fit: contain;
+        filter: drop-shadow(0 0 5px rgba(0,255,255,0.2));
+    }
+
+    /* Giá tiền phát sáng */
+    .gaming-price {
+        color: #ffff00;
+        font-weight: bold;
+        font-size: 1.4rem;
+        text-shadow: 0 0 5px rgba(255,255,0,0.5);
+    }
+
+    /* Ô chọn số lượng kiểu Tech */
+    .gaming-qty {
+        background: rgba(0,0,0,0.5);
+        border: 1px solid #ff00ff;
+        color: #fff;
+        border-radius: 0;
+        font-weight: bold;
+    }
+
+        .gaming-qty:focus {
+            background: rgba(0,0,0,0.8);
+            border-color: #00ffff;
+            box-shadow: 0 0 10px #00ffff;
+            color: #fff;
+        }
+
+    .input-group-text-gaming {
+        background: #ff00ff;
+        color: #000;
+        border: none;
+        border-radius: 0;
+        font-weight: bold;
+    }
+
+    /* Nút bấm cắt góc Cyberpunk */
+    .btn-cyber {
+        border: none;
+        border-radius: 0;
+        font-weight: bold;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        transition: 0.3s;
+        position: relative;
+    }
+
+    /* Nút Mua Ngay (Hồng Neon) */
+    .btn-buy-now {
+        background: linear-gradient(90deg, #ff00ff, #8a2be2);
+        color: white;
+        clip-path: polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%);
+    }
+
+        .btn-buy-now:hover {
+            background: #ff00ff;
+            box-shadow: 0 0 20px #ff00ff;
+            color: white;
+            transform: scale(1.03);
+        }
+
+    /* Nút Thêm Vào Giỏ (Xanh Neon) */
+    .btn-add-cart {
+        background: transparent;
+        color: #00ffff;
+        border: 1px solid #00ffff;
+        clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 100%, 12px 100%);
+    }
+
+        .btn-add-cart:hover {
+            background: #00ffff;
+            color: #000;
+            box-shadow: 0 0 20px #00ffff;
+        }
+</style>
+
+<div class="container mt-5 mb-5">
+    <h2 class="gaming-page-title p-3">[ TRẠM CUNG CẤP VŨ KHÍ - DỮ LIỆU KHO HÀNG ]</h2>
+
+    <div class="row gx-4 gy-5 row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-xl-4 justify-content-center">
+        @foreach (var item in Model)
+        {
+            <div class="col">
+                <div class="card weapon-crate h-100">
+                    <div class="crate-img-wrapper text-center">
+                        <img src="@item.ImageUrl" class="crate-img" alt="@item.Name">
+                    </div>
+
+                    <div class="card-body d-flex flex-column p-4">
+                        <h4 class="card-title fw-bold text-white mb-2" style="font-family: 'Courier New', Courier, monospace; letter-spacing: 1px;">
+                            > @item.Name
+                        </h4>
+
+                        <div class="d-flex align-items-center mb-3">
+                            <span class="text-muted small me-2">TÀI SẢN YÊU CẦU:</span>
+                            <span class="gaming-price">@item.Price.ToString("#,##0") đ</span>
+                        </div>
+
+                        <form asp-controller="ShoppingCart" asp-action="AddToCart" method="post" class="mt-auto">
+                            <input type="hidden" name="productId" value="@item.Id" />
+
+                            <div class="input-group input-group-sm mb-3 shadow-sm">
+                                <span class="input-group-text input-group-text-gaming">SL</span>
+                                <input type="number" name="quantity" class="form-control text-center gaming-qty" value="1" min="1" max="99" />
+                            </div>
+
+                            <div class="row g-2">
+                                <div class="col-12">
+                                    <button type="submit" name="buttonType" value="buy_now" class="btn btn-cyber btn-buy-now w-100 py-2">
+                                        <i class="bi-lightning-charge-fill me-1"></i> Mua ngay
+                                    </button>
+                                </div>
+                                <div class="col-12">
+                                    <button type="submit" name="buttonType" value="add_to_cart" class="btn btn-cyber btn-add-cart w-100 py-2">
+                                        <i class="bi-cart-plus me-1"></i> Thêm vào giỏ
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
 </div>

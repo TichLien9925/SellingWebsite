@@ -1,6 +1,8 @@
 using AN_FINAL_0020.Models;
+using AN_FINAL_0020.Repositories; 
 using Microsoft.AspNetCore.Mvc;
 using System.Diagnostics;
+using System.Threading.Tasks; 
 
 namespace AN_FINAL_0020.Controllers
 {
@@ -8,14 +10,18 @@ namespace AN_FINAL_0020.Controllers
     {
         private readonly ILogger<HomeController> _logger;
 
-        public HomeController(ILogger<HomeController> logger)
+        private readonly IProductRepository _productRepository;
+
+        public HomeController(ILogger<HomeController> logger, IProductRepository productRepository)
         {
             _logger = logger;
+            _productRepository = productRepository;
         }
 
-        public IActionResult Index()
+        public async Task<IActionResult> Index()
         {
-            return View();
+            var products = await _productRepository.GetAllAsync();
+            return View(products); 
         }
 
         public IActionResult Privacy()

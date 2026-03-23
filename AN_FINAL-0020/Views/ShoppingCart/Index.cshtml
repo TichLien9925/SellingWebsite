@@ -1,0 +1,163 @@
+﻿@model AN_FINAL_0020.Models.ShoppingCart
+
+@{
+    ViewData["Title"] = "KHO ĐỒ TẠM THỜI (GIỎ HÀNG)";
+}
+
+<style>
+    /* Nền Dark mode */
+    body {
+        background: radial-gradient(circle at center, #111111, #000000);
+        color: #e0f7fa;
+    }
+
+    /* Khung chứa giỏ hàng viền Neon xanh */
+    .gaming-cart-container {
+        background: rgba(20, 20, 20, 0.9);
+        border: 2px solid #00ffff;
+        box-shadow: 0 0 15px rgba(0,255,255,0.2);
+        padding: 2rem;
+        margin-top: 2rem;
+    }
+
+    /* Tiêu đề góc cạnh */
+    .gaming-title-cart {
+        color: #ff00ff;
+        font-weight: 900;
+        font-style: italic;
+        letter-spacing: 2px;
+        border-bottom: 2px solid #ff00ff;
+        padding-bottom: 10px;
+        margin-bottom: 20px;
+        text-transform: uppercase;
+    }
+
+    /* Bảng dữ liệu chuẩn Tech */
+    .gaming-table {
+        color: #fff;
+        vertical-align: middle;
+        border-color: #333;
+    }
+
+        .gaming-table thead th {
+            color: #00ffff;
+            border-bottom: 2px solid #00ffff;
+            font-family: 'Courier New', Courier, monospace;
+            letter-spacing: 1px;
+        }
+
+    /* Giá tiền phát sáng */
+    .gaming-price {
+        color: #ffff00;
+        font-weight: bold;
+        text-shadow: 0 0 5px rgba(255,255,0,0.5);
+    }
+
+    /* Nút Xóa (Đỏ hủy diệt) */
+    .btn-remove {
+        background: transparent;
+        color: #ff003c;
+        border: 1px solid #ff003c;
+        border-radius: 0;
+        transition: 0.3s;
+    }
+
+        .btn-remove:hover {
+            background: #ff003c;
+            color: #000;
+            box-shadow: 0 0 10px #ff003c;
+            transform: scale(1.1);
+        }
+
+    /* Nút Thanh toán cắt góc Cyberpunk */
+    .btn-checkout {
+        background: linear-gradient(90deg, #ff00ff, #8a2be2);
+        color: white;
+        font-weight: bold;
+        border: none;
+        clip-path: polygon(15px 0, 100% 0, calc(100% - 15px) 100%, 0 100%);
+        transition: 0.3s;
+        padding: 12px 30px;
+        letter-spacing: 1px;
+    }
+
+        .btn-checkout:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px #ff00ff;
+            color: white;
+        }
+
+    /* Hộp tổng tiền */
+    .total-box {
+        border: 1px solid #00ffff;
+        background: rgba(0,255,255,0.1);
+        padding: 15px;
+        text-align: right;
+        margin-top: 20px;
+    }
+</style>
+
+<div class="container mb-5">
+    <div class="gaming-cart-container">
+        <h2 class="gaming-title-cart">[ INVENTORY ] - DỮ LIỆU KHO ĐỒ</h2>
+
+        @if (Model.Items.Count > 0)
+        {
+            <div class="table-responsive">
+                <table class="table gaming-table table-hover table-dark align-middle">
+                    <thead>
+                        <tr>
+                            <th>MÃ VŨ KHÍ</th>
+                            <th>TÊN VŨ KHÍ</th>
+                            <th class="text-center">SỐ LƯỢNG</th>
+                            <th class="text-end">ĐƠN GIÁ</th>
+                            <th class="text-end">TỔNG XU</th>
+                            <th class="text-center">THAO TÁC</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.Items)
+                        {
+                            <tr>
+                                <td class="text-secondary">#@item.ProductId</td>
+                                <td class="fw-bold fs-5">@item.Name</td>
+                                <td class="text-center fs-4 fw-bold text-info">@item.Quantity</td>
+                                <td class="text-end gaming-price">@item.Price.ToString("#,##0") đ</td>
+                                <td class="text-end gaming-price">@((item.Price * item.Quantity).ToString("#,##0")) đ</td>
+                                <td class="text-center">
+                                    <a asp-controller="ShoppingCart" asp-action="RemoveFromCart" asp-route-productId="@item.ProductId" class="btn btn-remove btn-sm fw-bold">
+                                        <i class="bi-trash-fill"></i> HỦY BỎ
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="total-box d-flex justify-content-between align-items-center">
+                <h4 class="mb-0 text-white">TỔNG TÀI SẢN YÊU CẦU:</h4>
+                <h3 class="mb-0 gaming-price" style="font-size: 2rem;">@Model.Items.Sum(i => i.Price * i.Quantity).ToString("#,##0") đ</h3>
+            </div>
+
+            <div class="d-flex justify-content-between mt-4">
+                <a asp-controller="Home" asp-action="Index" class="btn btn-outline-info rounded-0 fw-bold" style="clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 100%, 10px 100%);">
+                    <i class="bi-arrow-left"></i> TIẾP TỤC TÌM KIẾM
+                </a>
+                <a asp-controller="ShoppingCart" asp-action="Checkout" class="btn btn-checkout fs-5">
+                    TIẾN HÀNH CHUYỂN GIAO <i class="bi-box-arrow-right ms-2"></i>
+                </a>
+            </div>
+        }
+        else
+        {
+            <div class="text-center py-5">
+                <h4 class="text-warning mb-4 fw-bold fs-3">[ CẢNH BÁO ] KHO ĐỒ TRỐNG!</h4>
+                <p class="text-muted fs-5">Bạn chưa thu thập bất kỳ loại vũ khí nào.</p>
+                <a asp-controller="Home" asp-action="Index" class="btn btn-checkout mt-4 fs-5">
+                    QUAY LẠI TRẠM CUNG CẤP
+                </a>
+            </div>
+        }
+    </div>
+</div>

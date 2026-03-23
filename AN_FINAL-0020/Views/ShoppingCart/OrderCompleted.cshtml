@@ -1,0 +1,301 @@
+﻿@model int
+
+@{
+    ViewData["Title"] = "GIAO DỊCH HOÀN TẤT";
+}
+
+<style>
+    body {
+        background: #000;
+        overflow: hidden;
+        color: #00ff00;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        height: 100vh;
+        position: relative;
+    }
+
+    /* 1. ĐỊNH DẠNG QUẢ BOM THẬT (HÌNH THOI THON DÀI) */
+    .bomb {
+        position: fixed;
+        top: -150px;
+        width: 20px;
+        height: 100px;
+        background: #222;
+        border-left: 2px solid #555;
+        border-right: 2px solid #555;
+        clip-path: polygon(50% 0%, 100% 20%, 100% 80%, 50% 100%, 0% 80%, 0% 20%);
+        z-index: 9999;
+        animation: drop-bomb 2.5s ease-in forwards;
+        box-shadow: 0 0 10px rgba(255,0,0,0.3);
+    }
+
+        /* Đầu đạn bom */
+        .bomb::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 20%;
+            background: #ff0000;
+            clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+        }
+
+        /* Cánh bom */
+        .bomb::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: -10px;
+            width: calc(100% + 20px);
+            height: 15%;
+            background: #222;
+            border: 1px solid #555;
+            clip-path: polygon(20% 0%, 80% 0%, 100% 100%, 0% 100%);
+        }
+
+    @@keyframes drop-bomb {
+        0% {
+            transform: translateY(0) rotate(5deg);
+            opacity: 1;
+        }
+
+        100% {
+            transform: translateY(120vh) rotate(5deg);
+            opacity: 1;
+        }
+    }
+
+    /* 2. HIỆU ỨNG VỤ NỔ (KHÓI LỬA) */
+    .explosion-cloud {
+        position: fixed;
+        bottom: 0;
+        width: 0;
+        height: 0;
+        border-radius: 50%;
+        z-index: 9998;
+        opacity: 0;
+        pointer-events: none;
+        transform: translate(-50%, -50%);
+    }
+
+    .explode {
+        animation: explosion-anim 1s ease-out forwards;
+    }
+
+    @@keyframes explosion-anim {
+        0% {
+            width: 0;
+            height: 0;
+            background: radial-gradient(circle, #fff, #ffff00, #ff4500, #000);
+            opacity: 1;
+            filter: blur(0);
+        }
+
+        50% {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, #ffff00, #ff4500, rgba(255,255,255,0.1), #000);
+            opacity: 1;
+            filter: blur(10px);
+        }
+
+        100% {
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(255,255,255,0.05), #000);
+            opacity: 0;
+            filter: blur(30px);
+        }
+    }
+
+    /* 3. HIỆU ỨNG RUNG MÀN HÌNH MẠNH */
+    .shake {
+        animation: shake-screen 1s;
+    }
+
+    @@keyframes shake-screen {
+        0% {
+            transform: translate(1px, 1px);
+        }
+
+        10% {
+            transform: translate(-5px, 0px);
+        }
+
+        20% {
+            transform: translate(5px, 4px);
+        }
+
+        30% {
+            transform: translate(-3px, -2px);
+        }
+
+        40% {
+            transform: translate(5px, -1px);
+        }
+
+        50% {
+            transform: translate(-5px, 2px);
+        }
+
+        60% {
+            transform: translate(3px, 0px);
+        }
+
+        70% {
+            transform: translate(-1px, -1px);
+        }
+
+        80% {
+            transform: translate(-5px, 1px);
+        }
+
+        90% {
+            transform: translate(1px, 2px);
+        }
+
+        100% {
+            transform: translate(0,0);
+        }
+    }
+
+    /* 4. NỘI DUNG HIỆN SAU KHI NỔ (Fade-in & Scale-up) */
+    #success-content {
+        opacity: 0;
+        transform: scale(0.8);
+        transition: all 1s ease-out;
+        margin-top: 15vh;
+        z-index: 10000;
+        position: relative;
+    }
+
+    .show-content {
+        opacity: 1 !important;
+        transform: scale(1) !important;
+    }
+
+    .gaming-box {
+        background: rgba(0, 255, 0, 0.05);
+        border: 2px solid #00ff00;
+        box-shadow: 0 0 30px rgba(0, 255, 0, 0.3);
+        padding: 50px;
+        text-align: center;
+    }
+
+    .order-id {
+        color: #ffff00;
+        font-size: 4rem;
+        font-weight: bold;
+        text-shadow: 0 0 20px #ffff00;
+    }
+
+    .btn-return {
+        border: 2px solid #00ffff;
+        color: #00ffff;
+        padding: 10px 30px;
+        text-decoration: none;
+        font-weight: bold;
+        transition: 0.3s;
+        display: inline-block;
+        margin-top: 30px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+    }
+
+        .btn-return:hover {
+            background: #00ffff;
+            color: #000;
+            box-shadow: 0 0 20px #00ffff;
+            transform: scale(1.05);
+        }
+</style>
+
+<div id="bomb-rain-container"></div>
+
+<div id="explosion-container"></div>
+
+<div class="container" id="main-wrapper">
+    <div id="success-content">
+        <div class="row justify-content-center">
+            <div class="col-md-8 col-lg-7 gaming-box">
+                <i class="bi-check-circle-fill text-success" style="font-size: 5rem; text-shadow: 0 0 20px #00ff00;"></i>
+
+                <h1 class="mt-4 mb-3" style="letter-spacing: 5px; font-weight: 900; text-shadow: 0 0 10px #00ff00;">[ MISSION ACCOMPLISHED ]</h1>
+                <p class="fs-4 text-light mt-4">KHO VŨ KHÍ ĐÃ MỞ CỬA - ĐƠN HÀNG ĐANG XUẤT KHO</p>
+
+                <div class="my-5 p-4" style="background: rgba(0,0,0,0.6); border: 1px dashed #ffff00;">
+                    <div class="text-muted mb-2 fs-5">MÃ ĐƠN HÀNG CỦA BẠN:</div>
+                    <div class="order-id">#@Model</div>
+                </div>
+
+                <a asp-controller="Home" asp-action="Index" class="btn-return">QUAY LẠI TRẠM CHÍNH</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    window.onload = function () {
+        const bombRainContainer = document.getElementById('bomb-rain-container');
+        const explosionContainer = document.getElementById('explosion-container');
+        const content = document.getElementById('success-content');
+
+        // CẤU HÌNH CƠN MƯA BOM
+        const bombCount = 20; // Số lượng quả bom
+        const duration = 2500; // Thời gian bom rơi (ms)
+
+        // 1. TẠO MƯA BOM BẰNG JS
+        for (let i = 0; i < bombCount; i++) {
+            const bomb = document.createElement('div');
+            bomb.classList.add('bomb');
+
+            // Random vị trí và thời gian rơi
+            bomb.style.left = (Math.random() * 100) + 'vw';
+            bomb.style.animationDelay = (Math.random() * 1000) + 'ms';
+
+            // Random kích thước một chút cho thật
+            const scale = 0.5 + (Math.random() * 0.8);
+            bomb.style.transform = `scale(${scale})`;
+
+            bombRainContainer.appendChild(bomb);
+
+            // 2. KÍCH HOẠT VỤ NỔ KHI BOM RƠI XUỐNG (GẦN CHẠM ĐẤT)
+            setTimeout(() => {
+                const explosion = document.createElement('div');
+                explosion.classList.add('explosion-cloud');
+                explosion.style.left = bomb.style.left;
+
+                // Random vị trí vụ nổ ở đáy màn hình
+                explosion.style.bottom = (Math.random() * 10) + 'vh';
+
+                explosionContainer.appendChild(explosion);
+                explosion.classList.add('explode');
+
+                // Xóa vụ nổ sau khi xong
+                setTimeout(() => explosion.remove(), 1000);
+            }, duration - 200); // Kích hoạt nổ trước khi bom chạm đáy
+        }
+
+        // 3. RUNG MÀN HÌNH KHI BOM BẮT ĐẦU NỔ
+        setTimeout(() => {
+            document.body.classList.add('shake');
+
+            // Tắt hiệu ứng rung sau khi xong
+            setTimeout(() => {
+                document.body.classList.remove('shake');
+            }, 1000);
+        }, duration / 2); // Bắt đầu rung khi bom rơi được 1 nửa
+
+        // 4. HIỆN NỘI DUNG SAU KHI BOM NỔ XONG
+        setTimeout(() => {
+            content.classList.add('show-content');
+
+            // Xóa mưa bom cũ
+            setTimeout(() => bombRainContainer.innerHTML = '', 500);
+
+            // Cho phép cuộn trang lại
+            document.body.style.overflow = "auto";
+        }, duration + 500);
+    };
+</script>

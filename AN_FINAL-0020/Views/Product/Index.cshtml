@@ -1,53 +1,201 @@
 ﻿@model IEnumerable<AN_FINAL_0020.Models.Product>
 
 @{
-    ViewData["Title"] = "Products";
+    ViewData["Title"] = "TRẠM CUNG CẤP VŨ KHÍ (DANH SÁCH SẢN PHẨM)";
 }
 
-<div class="container mt-4">
-    <h2 class="mb-4">Products</h2>
+<style>
+    /* Nền tổng thể tối bệch, đậm chất game */
+    body {
+        background: radial-gradient(circle at center, #111111, #000000);
+        color: #e0f7fa;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
 
-    <table class="table align-middle table-hover">
-        <thead>
-            <tr>
-                <th>Tên</th>
-                <th>Giá</th>
-                <th>Mô tả</th>
-                <th>Ảnh sản phẩm</th>
-                <th>Loại</th>
-                <th>Chức năng</th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach (var item in Model)
-            {
-                <tr>
-                    <td style="width: 20%;">@item.Name</td>
+    /* Tiêu đề góc cạnh cơ khí */
+    .gaming-title {
+        background: linear-gradient(135deg, #ff003c, #8b0000); /* Đỏ Rider làm chủ đạo */
+        color: white;
+        text-transform: uppercase;
+        font-weight: 900;
+        font-style: italic;
+        letter-spacing: 2px;
+        clip-path: polygon(0 0, 100% 0, 95% 100%, 0% 100%);
+        border-bottom: 2px solid #fff;
+        padding: 15px;
+    }
 
-                    <td>@item.Price.ToString("#,##0.00") đ</td>
+    /* Thẻ Sản phẩm Gaming: Giải quyết vấn đề "Dính vào nhau" */
+    .gaming-item-card {
+        background: rgba(20, 20, 20, 0.8);
+        border: 2px solid #333;
+        border-radius: 0;
+        transition: all 0.3s ease-in-out;
+        position: relative;
+        overflow: hidden;
+        margin-bottom: 20px; /* Thêm khoảng cách dưới cho Mobile */
+    }
 
-                    <td style="width: 25%;">@item.Description</td>
+        /* Hiệu ứng đèn LED RGB nhảy múa cho viền thẻ khi di chuột vào */
+        .gaming-item-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            animation: border-rgb 5s infinite linear;
+            z-index: 10;
+        }
 
-                    <td>
+    @@keyframes border-rgb {
+        0% {
+            border-color: #ff003c;
+            box-shadow: 0 0 20px rgba(255, 0, 60, 0.6);
+        }
+
+        25% {
+            border-color: #00ffff;
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.6);
+        }
+
+        50% {
+            border-color: #ffff00;
+            box-shadow: 0 0 20px rgba(255, 255, 0, 0.6);
+        }
+
+        75% {
+            border-color: #ff00ff;
+            box-shadow: 0 0 20px rgba(255, 0, 255, 0.6);
+        }
+
+        100% {
+            border-color: #ff003c;
+            box-shadow: 0 0 20px rgba(255, 0, 60, 0.6);
+        }
+    }
+
+    /* Vùng chứa ảnh: Cắt góc mechanize */
+    .gaming-img-container {
+        width: 100%;
+        height: 180px;
+        overflow: hidden;
+        clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
+        background: #000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .gaming-item-img {
+        max-height: 100%;
+        width: auto;
+        object-fit: contain;
+    }
+
+    /* Thông tin sản phẩm */
+    .gaming-price {
+        color: #ffff00; /* Vàng neon thu hút */
+        font-weight: bold;
+        font-size: 1.25rem;
+        text-shadow: 0 0 10px rgba(255, 255, 0, 0.8);
+    }
+
+    .gaming-text-muted {
+        color: #888;
+        font-size: 0.9rem;
+    }
+
+    /* Nút Chức năng góc cạnh kiểu Tech */
+    .btn-gaming {
+        border-radius: 0;
+        text-transform: uppercase;
+        font-weight: bold;
+        letter-spacing: 1px;
+        font-size: 0.8rem;
+        transition: 0.2s;
+        clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+    }
+
+        .btn-gaming:hover {
+            transform: scale(1.1);
+        }
+
+    /* Tùy chỉnh màu nút riêng biệt */
+    .btn-gaming-info {
+        background: #006666;
+        border-color: #00ffff;
+        color: #00ffff;
+    }
+    /* Xanh Tech */
+    .btn-gaming-warning {
+        background: #664d00;
+        border-color: #ffff00;
+        color: #ffff00;
+    }
+    /* Vàng Cảnh báo */
+    .btn-gaming-danger {
+        background: #660018;
+        border-color: #ff003c;
+        color: #ff003c;
+    }
+    /* Đỏ Hủy diệt */
+</style>
+
+<div class="container mt-4 mb-5">
+    <div class="row align-items-center mb-5 gaming-title rounded-0">
+        <div class="col">
+            <h2 class="m-0">[ KHO VŨ KHÍ HIỆN CÓ ]</h2>
+            <small class="text-white-50">PROJECT: ARSENAL MANAGEMENT</small>
+        </div>
+        <div class="col-auto">
+            <a asp-action="Add" class="btn btn-henshin px-4 py-2" style="background: #00ffff; color: #000;">
+                TẠO MỚI (INITIALIZE)
+            </a>
+        </div>
+    </div>
+
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 row-cols-xl-4 g-4">
+        @foreach (var item in Model)
+        {
+            <div class="col">
+                <div class="card h-100 gaming-item-card rounded-0">
+
+                    <div class="gaming-img-container p-2">
                         @if (!string.IsNullOrEmpty(item.ImageUrl))
                         {
-                            <img src="@item.ImageUrl" alt="@item.Name" style="max-height: 100px; width: auto; box-shadow: 0 4px 8px rgba(0,0,0,0.1);" />
+                            <img src="@item.ImageUrl" alt="@item.Name" class="gaming-item-img" />
                         }
                         else
                         {
-                            <span class="text-muted">Không có ảnh</span>
+                            <span class="text-tech small">[ KHÔNG CÓ DỮ LIỆU ẢNH ]</span>
                         }
-                    </td>
+                    </div>
 
-                    <td>@item.Category?.Name</td>
+                    <div class="card-body p-3">
+                        <h5 class="card-title text-white fw-bold">@item.Name</h5>
+                        <p class="card-text gaming-text-muted mb-2 text-truncate">@item.Description</p>
 
-                    <td>
-                        <a asp-action="Display" asp-route-id="@item.Id" class="btn btn-primary btn-sm">View</a>
-                        <a asp-action="Update" asp-route-id="@item.Id" class="btn btn-info btn-sm text-white">Edit</a>
-                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger btn-sm">Delete</a>
-                    </td>
-                </tr>
-            }
-        </tbody>
-    </table>
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <span class="gaming-price">@item.Price.ToString("#,##0") đ</span>
+                            <span class="badge bg-dark border border-secondary text-info">@item.Category?.Name</span>
+                        </div>
+                    </div>
+
+                    <div class="card-footer p-3 bg-transparent border-0 d-grid gap-2">
+                        <a asp-action="Display" asp-route-id="@item.Id" class="btn btn-gaming btn-gaming-info btn-sm">XEM CHI TIẾT (VIEW)</a>
+
+                        <div class="row g-2">
+                            <div class="col-6">
+                                <a asp-action="Update" asp-route-id="@item.Id" class="btn btn-gaming btn-gaming-warning btn-sm w-100 text-white">CHỈNH SỬA (EDIT)</a>
+                            </div>
+                            <div class="col-6">
+                                <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-gaming btn-gaming-danger btn-sm w-100">XÓA (DELETE)</a>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        }
+    </div>
 </div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
