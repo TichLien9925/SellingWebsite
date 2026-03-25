@@ -47,31 +47,31 @@
 </style>
 
 <div class="container mt-5 mb-5">
-    <h2 class="text-info fw-bold mb-4" style="font-style: italic; border-bottom: 2px solid #00ffff; padding-bottom: 10px;">[ THIẾT LẬP TỌA ĐỘ NHẬN VŨ KHÍ ]</h2>
+    <h2 class="text-info fw-bold mb-4" style="font-style: italic; border-bottom: 2px solid #00ffff; padding-bottom: 10px;">THÔNG TIN </h2>
 
     <div class="row">
         <div class="col-md-8">
             <div class="card checkout-card rounded-0 p-4">
                 <form asp-action="Checkout" method="post">
                     <div class="mb-3">
-                        <label asp-for="ShippingAddress" class="form-label text-info fw-bold">TỌA ĐỘ GIAO HÀNG (Địa chỉ)</label>
+                        <label asp-for="ShippingAddress" class="form-label text-info fw-bold">Địa chỉ</label>
                         <input asp-for="ShippingAddress" class="form-control gaming-input rounded-0" required />
                         <span asp-validation-for="ShippingAddress" class="text-danger"></span>
                     </div>
                     <div class="mb-4">
-                        <label asp-for="Notes" class="form-label text-info fw-bold">CHỈ THỊ CHO SHIPPER (Ghi chú)</label>
+                        <label asp-for="Notes" class="form-label text-info fw-bold">Ghi chú</label>
                         <textarea asp-for="Notes" class="form-control gaming-input rounded-0" rows="3"></textarea>
                         <span asp-validation-for="Notes" class="text-danger"></span>
                     </div>
-                    <button type="submit" class="btn btn-henshin px-5 py-3 fs-5">XÁC NHẬN CHUYỂN GIAO</button>
+                    <button type="submit" class="btn btn-henshin px-5 py-3 fs-5">XÁC NHẬN GIAO HÀNG</button>
                 </form>
             </div>
         </div>
         <div class="col-md-4">
             <div class="card checkout-card rounded-0 p-3 mt-4 mt-md-0" style="border-color: #ff00ff; box-shadow: 0 0 15px rgba(255,0,255,0.2);">
-                <h5 class="text-warning border-bottom border-warning pb-2">> TRẠNG THÁI KẾT NỐI</h5>
-                <p class="small text-muted mt-3">[ SYSTEM ] Vũ khí đã sẵn sàng xuất kho.</p>
-                <p class="small text-muted">[ WARNING ] Hãy kiểm tra kỹ tọa độ trước khi xác nhận lệnh chuyển giao.</p>
+                <h5 class="text-warning border-bottom border-warning pb-2">> TRẠNG THÁI</h5>
+                <p class="small text-muted mt-3"></p>
+                <p class="small text-muted">[ WARNING ] Hãy kiểm tra địa chỉ trước khi xác nhận lệnh đặt hàng.</p>
             </div>
         </div>
     </div>

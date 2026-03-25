@@ -105,7 +105,7 @@
 
 <div class="container mb-5">
     <div class="gaming-cart-container">
-        <h2 class="gaming-title-cart">[ INVENTORY ] - DỮ LIỆU KHO ĐỒ</h2>
+        <h2 class="gaming-title-cart">DANH SÁCH SẢN PHẨM</h2>
 
         @if (Model != null && Model.Items.Count > 0)
         {
@@ -113,11 +113,11 @@
                 <table class="table gaming-table table-hover table-dark align-middle">
                     <thead>
                         <tr>
-                            <th>MÃ VŨ KHÍ</th>
-                            <th>TÊN VŨ KHÍ</th>
+                            <th>MÃ SẢN PHẨM</th>
+                            <th>TÊN SẢN PHẨM</th>
                             <th class="text-center">SỐ LƯỢNG</th>
                             <th class="text-end">ĐƠN GIÁ</th>
-                            <th class="text-end">TỔNG XU</th>
+                            <th class="text-end">TỔNG TIỀN</th>
                             <th class="text-center">THAO TÁC</th>
                         </tr>
                     </thead>
@@ -152,7 +152,7 @@
             </div>
 
             <div class="total-box d-flex justify-content-between align-items-center">
-                <h4 class="mb-0 text-white">TỔNG TÀI SẢN YÊU CẦU:</h4>
+                <h4 class="mb-0 text-white">GIÁ TIỀN:</h4>
                 <h3 class="mb-0 gaming-price" style="font-size: 2rem;">@Model.Items.Sum(i => i.Price * i.Quantity).ToString("#,##0") đ</h3>
             </div>
 
@@ -161,7 +161,7 @@
                     <i class="bi-arrow-left"></i> TIẾP TỤC TÌM KIẾM
                 </a>
                 <a asp-controller="ShoppingCart" asp-action="Checkout" class="btn btn-checkout fs-5">
-                    TIẾN HÀNH CHUYỂN GIAO <i class="bi-box-arrow-right ms-2"></i>
+                    TIẾN HÀNH GIAO DỊCH <i class="bi-box-arrow-right ms-2"></i>
                 </a>
             </div>
         }
