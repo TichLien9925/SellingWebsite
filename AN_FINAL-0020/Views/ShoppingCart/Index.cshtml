@@ -1,17 +1,15 @@
 ﻿@model AN_FINAL_0020.Models.ShoppingCart
 
 @{
-    ViewData["Title"] = "KHO ĐỒ TẠM THỜI (GIỎ HÀNG)";
+    ViewData["Title"] = "GIỎ HÀNG";
 }
 
 <style>
-    /* Nền Dark mode */
     body {
         background: radial-gradient(circle at center, #111111, #000000);
         color: #e0f7fa;
     }
 
-    /* Khung chứa giỏ hàng viền Neon xanh */
     .gaming-cart-container {
         background: rgba(20, 20, 20, 0.9);
         border: 2px solid #00ffff;
@@ -20,7 +18,6 @@
         margin-top: 2rem;
     }
 
-    /* Tiêu đề góc cạnh */
     .gaming-title-cart {
         color: #ff00ff;
         font-weight: 900;
@@ -32,7 +29,6 @@
         text-transform: uppercase;
     }
 
-    /* Bảng dữ liệu chuẩn Tech */
     .gaming-table {
         color: #fff;
         vertical-align: middle;
@@ -46,14 +42,12 @@
             letter-spacing: 1px;
         }
 
-    /* Giá tiền phát sáng */
     .gaming-price {
         color: #ffff00;
         font-weight: bold;
         text-shadow: 0 0 5px rgba(255,255,0,0.5);
     }
 
-    /* Nút Xóa (Đỏ hủy diệt) */
     .btn-remove {
         background: transparent;
         color: #ff003c;
@@ -69,7 +63,6 @@
             transform: scale(1.1);
         }
 
-    /* Nút Thanh toán cắt góc Cyberpunk */
     .btn-checkout {
         background: linear-gradient(90deg, #ff00ff, #8a2be2);
         color: white;
@@ -87,7 +80,6 @@
             color: white;
         }
 
-    /* Hộp tổng tiền */
     .total-box {
         border: 1px solid #00ffff;
         background: rgba(0,255,255,0.1);
@@ -95,13 +87,27 @@
         text-align: right;
         margin-top: 20px;
     }
+
+    .btn-qty {
+        border-radius: 0;
+        font-weight: bold;
+        width: 35px;
+        border-color: #00ffff;
+        color: #00ffff;
+    }
+
+        .btn-qty:hover {
+            background: #00ffff;
+            color: #000;
+            box-shadow: 0 0 10px #00ffff;
+        }
 </style>
 
 <div class="container mb-5">
     <div class="gaming-cart-container">
         <h2 class="gaming-title-cart">[ INVENTORY ] - DỮ LIỆU KHO ĐỒ</h2>
 
-        @if (Model.Items.Count > 0)
+        @if (Model != null && Model.Items.Count > 0)
         {
             <div class="table-responsive">
                 <table class="table gaming-table table-hover table-dark align-middle">
@@ -121,7 +127,17 @@
                             <tr>
                                 <td class="text-secondary">#@item.ProductId</td>
                                 <td class="fw-bold fs-5">@item.Name</td>
-                                <td class="text-center fs-4 fw-bold text-info">@item.Quantity</td>
+
+                                <td class="text-center">
+                                    <div class="d-flex justify-content-center align-items-center gap-3">
+                                        <a asp-controller="ShoppingCart" asp-action="UpdateQuantity" asp-route-productId="@item.ProductId" asp-route-quantity="@(item.Quantity - 1)" class="btn btn-outline-info btn-sm btn-qty">-</a>
+
+                                        <span class="fs-4 fw-bold text-info" style="min-width: 30px;">@item.Quantity</span>
+
+                                        <a asp-controller="ShoppingCart" asp-action="UpdateQuantity" asp-route-productId="@item.ProductId" asp-route-quantity="@(item.Quantity + 1)" class="btn btn-outline-info btn-sm btn-qty">+</a>
+                                    </div>
+                                </td>
+
                                 <td class="text-end gaming-price">@item.Price.ToString("#,##0") đ</td>
                                 <td class="text-end gaming-price">@((item.Price * item.Quantity).ToString("#,##0")) đ</td>
                                 <td class="text-center">

@@ -7,7 +7,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace AN_FINAL_0020.Controllers
 {
-    [Authorize] // Yêu cầu đăng nhập để xài giỏ hàng
+    [Authorize]
     public class ShoppingCartController : Controller
     {
         private readonly IProductRepository _productRepository;
@@ -21,7 +21,6 @@ namespace AN_FINAL_0020.Controllers
             _productRepository = productRepository;
         }
 
-        // HÀM XỬ LÝ: THÊM VÀO GIỎ & MUA NGAY
         [HttpPost]
         public async Task<IActionResult> AddToCart(int productId, int quantity, string buttonType)
         {
@@ -38,35 +37,51 @@ namespace AN_FINAL_0020.Controllers
             cart.AddItem(cartItem);
             HttpContext.Session.SetObjectAsJson("Cart", cart);
 
-            // Phân luồng điều hướng dựa vào nút bấm
             if (buttonType == "buy_now")
             {
-                // Nhấn "Mua ngay" -> Tới trạm thanh toán
                 return RedirectToAction("Index");
             }
             else
             {
-                // Nhấn "Thêm vào giỏ" -> Ở lại trang hiện tại (Trang chủ)
                 string referer = Request.Headers["Referer"].ToString();
                 return Redirect(string.IsNullOrEmpty(referer) ? "/" : referer);
             }
         }
 
-        // HÀM XỬ LÝ: HIỂN THỊ GIỎ HÀNG
         public IActionResult Index()
         {
             var cart = HttpContext.Session.GetObjectFromJson<ShoppingCart>("Cart") ?? new ShoppingCart();
             return View(cart);
         }
 
-        // HÀM XỬ LÝ: LẤY SẢN PHẨM TỪ DB
+        public IActionResult UpdateQuantity(int productId, int quantity)
+        {
+            var cart = HttpContext.Session.GetObjectFromJson<ShoppingCart>("Cart");
+            if (cart != null)
+            {
+                var item = cart.Items.FirstOrDefault(i => i.ProductId == productId);
+                if (item != null)
+                {
+                    if (quantity > 0)
+                    {
+                        item.Quantity = quantity;
+                    }
+                    else
+                    {
+                        cart.Items.Remove(item);
+                    }
+                    HttpContext.Session.SetObjectAsJson("Cart", cart);
+                }
+            }
+            return RedirectToAction(nameof(Index));
+        }
+
         private async Task<Product> GetProductFromDatabase(int productId)
         {
             var product = await _productRepository.GetByIdAsync(productId);
             return product;
         }
 
-        // HÀM XỬ LÝ: XÓA SẢN PHẨM KHỎI GIỎ
         public IActionResult RemoveFromCart(int productId)
         {
             var cart = HttpContext.Session.GetObjectFromJson<ShoppingCart>("Cart");
@@ -77,10 +92,6 @@ namespace AN_FINAL_0020.Controllers
             }
             return RedirectToAction("Index");
         }
-
-        // ==========================================
-        // CÁC HÀM XỬ LÝ THANH TOÁN (CHECKOUT)
-        // ==========================================
 
         public IActionResult Checkout()
         {

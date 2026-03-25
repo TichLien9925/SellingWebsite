@@ -1,7 +1,7 @@
 ﻿@page
 @model RegisterModel
 @{
-    ViewData["Title"] = "Khởi Tạo Hệ Thống";
+    ViewData["Title"] = "Đăng Ký";
 }
 
 <style>
@@ -89,19 +89,19 @@
                     <div class="row">
 
                         <div class="col-md-6 pe-md-4">
-                            <h5 class="text-white mb-4 border-bottom border-danger pb-2" style="font-style: italic;">> KÍCH HOẠT ID CÁ NHÂN</h5>
+                            <h5 class="text-white mb-4 border-bottom border-danger pb-2" style="font-style: italic;">> ĐĂNG KÝ TÀI KHOẢN </h5>
 
                             <form id="registerForm" asp-route-returnUrl="@Model.ReturnUrl" method="post">
                                 <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
 
                                 <div class="mb-3">
-                                    <label asp-for="Input.FullName" class="form-label rider-label">Mã Định Danh (Họ Tên)</label>
+                                    <label asp-for="Input.FullName" class="form-label rider-label">Họ Tên</label>
                                     <input asp-for="Input.FullName" class="form-control rider-input py-2" autocomplete="name" aria-required="true" />
                                     <span asp-validation-for="Input.FullName" class="text-danger"></span>
                                 </div>
 
                                 <div class="mb-3">
-                                    <label asp-for="Input.Email" class="form-label rider-label">Tần Số Liên Lạc (Email)</label>
+                                    <label asp-for="Input.Email" class="form-label rider-label">Email</label>
                                     <input asp-for="Input.Email" class="form-control rider-input py-2" autocomplete="username" aria-required="true" />
                                     <span asp-validation-for="Input.Email" class="text-danger"></span>
                                 </div>
@@ -109,14 +109,14 @@
                                 <div class="row mb-3">
                                     <div class="col-md-6">
                                         <div class="mb-3 mb-md-0">
-                                            <label asp-for="Input.Password" class="form-label rider-label">Mã Khóa (Mật Khẩu)</label>
+                                            <label asp-for="Input.Password" class="form-label rider-label">Mật Khẩu</label>
                                             <input asp-for="Input.Password" class="form-control rider-input py-2" autocomplete="new-password" aria-required="true" />
                                             <span asp-validation-for="Input.Password" class="text-danger"></span>
                                         </div>
                                     </div>
                                     <div class="col-md-6">
                                         <div class="mb-3 mb-md-0">
-                                            <label asp-for="Input.ConfirmPassword" class="form-label rider-label">Xác Nhận Khóa</label>
+                                            <label asp-for="Input.ConfirmPassword" class="form-label rider-label">Xác Nhận Mật Khẩu</label>
                                             <input asp-for="Input.ConfirmPassword" class="form-control rider-input py-2" autocomplete="new-password" aria-required="true" />
                                             <span asp-validation-for="Input.ConfirmPassword" class="text-danger"></span>
                                         </div>
@@ -124,18 +124,18 @@
                                 </div>
 
                                 <div class="mb-4">
-                                    <label asp-for="Input.Role" class="form-label rider-label">Cấp Độ Truy Cập (Role)</label>
+                                    <label asp-for="Input.Role" class="form-label rider-label">Vai Trò</label>
                                     <select asp-for="Input.Role" class="form-select rider-input py-2">
-                                        <option value="" disabled selected>-- Khởi tạo chức vụ --</option>
-                                        <option value="Admin">Admin (Chỉ Huy)</option>
-                                        <option value="Customer">Customer (Chiến Binh)</option>
+                                        <option value="" disabled selected>-- Khởi tạo vai trò --</option>
+                                        <option value="Admin">Admin </option>
+                                        <option value="Customer">Customer </option>
                                     </select>
                                 </div>
 
                                 <div class="mt-4 mb-0">
                                     <div class="d-grid">
                                         <button id="registerSubmit" type="submit" class="btn btn-henshin py-3 fs-5">
-                                            HENSHIN! (Đăng Ký)
+                                            Đăng Ký
                                         </button>
                                     </div>
                                 </div>
@@ -143,7 +143,7 @@
                         </div>
 
                         <div class="col-md-6 ps-md-4 mt-5 mt-md-0 d-flex flex-column" style="border-left: 1px dashed #ff003c;">
-                            <h5 class="text-white mb-4 border-bottom border-danger pb-2" style="font-style: italic;">> KẾT NỐI VỆ TINH NGOÀI</h5>
+                            <h5 class="text-white mb-4 border-bottom border-danger pb-2" style="font-style: italic;">> KẾT NỐI </h5>
 
                             <div class="flex-grow-1 d-flex flex-column justify-content-center">
                                 @{
@@ -151,7 +151,7 @@
                                     {
                                         <div class="p-3 text-center" style="border: 1px solid #444; background: #111;">
                                             <p class="mb-0 text-tech small">
-                                                [CẢNH BÁO] Hệ thống vệ tinh ngoài chưa được thiết lập. Vui lòng truy cập <a href="https://go.microsoft.com/fwlink/?LinkID=532715" class="text-info">tài liệu kết nối</a> để thiết lập API.
+                                                [CẢNH BÁO] Hệ thống chưa được thiết lập. Vui lòng truy cập <a href="https://go.microsoft.com/fwlink/?LinkID=532715" class="text-info">tài liệu kết nối</a> để thiết lập API.
                                             </p>
                                         </div>
                                     }

@@ -1,7 +1,7 @@
 ﻿@page
 @model LogoutModel
 @{
-    ViewData["Title"] = "DE-HENSHIN";
+    ViewData["Title"] = "ĐĂNG XUẤT";
 }
 
 <style>
@@ -85,8 +85,8 @@
 
 <div class="container">
     <div class="liquid-card">
-        <h1 class="liquid-title">DE-HENSHIN</h1>
-        <p class="liquid-text">Thực thể đã được giải phóng.<br>Hệ thống chuyển về trạng thái ngủ đông dưới đáy biển sâu...</p>
+        <h1 class="liquid-title">Đăng Xuất</h1>
+        <p class="liquid-text">Tài khoản đã đăng xuất.<br></p>
 
         @{
             if (User.Identity?.IsAuthenticated ?? false)
@@ -97,7 +97,7 @@
             }
             else
             {
-                <a class="btn btn-liquid" href="~/">Trồi Lên Mặt Nước (Về Trang Chủ)</a>
+                <a class="btn btn-liquid" href="~/">Về Trang Chủ</a>
             }
         }
     </div>
